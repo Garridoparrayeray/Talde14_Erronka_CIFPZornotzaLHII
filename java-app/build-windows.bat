@@ -20,16 +20,16 @@ copy /Y target\galdutakoak-1.0-SNAPSHOT.jar target\libs\
 
 echo.
 echo [3/4] Eliminando build anterior...
-if exist installer\Galdutakoak rmdir /s /q installer\Galdutakoak
+if exist ..\gestion\Galdutakoak rmdir /s /q ..\gestion\Galdutakoak
 
 echo.
 echo [4/4] Creando .exe...
-jpackage --input target\libs --name "Galdutakoak" --main-jar galdutakoak-1.0-SNAPSHOT.jar --main-class app.Launcher --type app-image --dest installer --app-version 1.0
+jpackage --input target\libs --name "Galdutakoak" --main-jar galdutakoak-1.0-SNAPSHOT.jar --main-class app.Launcher --type app-image --dest ..\gestion --app-version 1.0 --java-options "-Dglass.win.uiScale=160%"
 if %errorlevel% neq 0 (echo ERROR en jpackage & pause & exit /b 1)
 
 echo.
 echo ========================================
-echo  LISTO: installer\Galdutakoak\Galdutakoak.exe
+echo  LISTO: ..\gestion\Galdutakoak\Galdutakoak.exe
 echo  Mueve TODA la carpeta Galdutakoak/ donde quieras.
 echo ========================================
 pause

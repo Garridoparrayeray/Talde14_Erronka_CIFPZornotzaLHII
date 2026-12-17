@@ -18,6 +18,7 @@ import utils.BiltegiLokala;
 import utils.DBKonexioa;
 import utils.LogKudeatzailea;
 import utils.ModoKudeatzailea;
+import utils.Sesio;
 
 /**
  * Artikuluen datu-baseko eragiketak kudeatzen dituen DAO klasea.
@@ -91,10 +92,15 @@ public class ArtikuluaDAO {
             if (ok) {
                 LOG.log(Level.INFO, "gehitu: OK - {0}", kodea);
                 String mugDesc = "Artikulua sisteman erregistratu da: " + kodea;
-                String sqlMug = "INSERT INTO MUGIMENDUA (deskribapena, id_artikulua) VALUES (?, ?)";
+                String sqlMug = "INSERT INTO MUGIMENDUA (deskribapena, id_artikulua, id_langile) VALUES (?, ?, ?)";
                 try (PreparedStatement psMug = con.prepareStatement(sqlMug)) {
                     psMug.setString(1, mugDesc);
                     psMug.setString(2, kodea);
+                    if (Sesio.getLangilea() != null && Sesio.getLangilea().getLangileId() > 0) {
+                        psMug.setInt(3, Sesio.getLangilea().getLangileId());
+                    } else {
+                        psMug.setNull(3, java.sql.Types.INTEGER);
+                    }
                     boolean mugOk = psMug.executeUpdate() > 0;
                     LogKudeatzailea.erregistratu("MUGIMENDUA", kodea, mugOk);
                 }

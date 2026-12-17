@@ -50,10 +50,20 @@ public class Erreklamazioa implements Serializable {
         for (Artikulua a : zerrenda) {
             if (a.getEgoera() == EgoeraArtikulua.BILTEGIAN) {
                 boolean bat = false;
-                if (deskribapenBilatua != null && !a.getDeskribapena().equals("—")) {
-                    String[] hitzak = deskribapenBilatua.toLowerCase().split("\\s+");
+                String izenburua = "";
+                if (a.getIzenburua() != null) {
+                    izenburua = a.getIzenburua();
+                }
+                String desk = "";
+                if (a.getDeskribapena() != null && !a.getDeskribapena().equals("—")) {
+                    desk = a.getDeskribapena();
+                }
+                String testuArtikulua = (izenburua + " " + desk).toLowerCase();
+                if (deskribapenBilatua != null && !testuArtikulua.trim().isEmpty()) {
+                    String[] hitzak = deskribapenBilatua.toLowerCase()
+                            .replaceAll("[^\\p{L}\\p{N}\\s]", " ").split("\\s+");
                     for (String h : hitzak) {
-                        if (a.getDeskribapena().toLowerCase().contains(h)) {
+                        if (h.length() >= 4 && testuArtikulua.contains(h)) {
                             bat = true;
                             break;
                         }

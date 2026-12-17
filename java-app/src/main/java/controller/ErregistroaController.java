@@ -6,12 +6,15 @@ import java.net.URL;
 import java.nio.file.Files;
 import java.nio.file.StandardCopyOption;
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.ResourceBundle;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
 import dao.ArtikuluaDAO;
 import dao.AurkitzaileaDAO;
+import dao.ErreklamazioaDAO;
 import dao.KategoriaDAO;
 import dao.KokalekuaDAO;
 import javafx.fxml.FXML;
@@ -23,10 +26,14 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 import javafx.stage.FileChooser;
+import model.Artikulua;
+import model.EgoeraErreklamazioa;
+import model.Erreklamazioa;
 import model.Kategoria;
 import model.Kokalekua;
 import utils.AppConfig;
 import utils.LogKudeatzailea;
+import utils.UIKudeatzailea;
 import utils.XMLExportazioa;
 
 /**
@@ -199,7 +206,29 @@ public class ErregistroaController implements Initializable {
         XMLExportazioa.exportatu();
 
         garbitu();
-        erakutsiErrorea("Artikulua ondo erregistratu da: " + kodea);
+        UIKudeatzailea.erakutsiToast("Artikulua ondo erregistratu da: " + kodea, true);
+
+        Artikulua berria = ArtikuluaDAO.getByKodea(kodea);
+        if (berria != null) {
+            List<Artikulua> unekoZerrenda = new ArrayList<>();
+            unekoZerrenda.add(berria);
+            StringBuilder abisuaSb = new StringBuilder();
+            for (Erreklamazioa err : ErreklamazioaDAO.getGuztiak()) {
+                if (err.getEgoera() == EgoeraErreklamazioa.IREKITA
+                        && !err.bilatuBateragarriak(unekoZerrenda).isEmpty()) {
+                    if (abisuaSb.length() > 0) {
+                        abisuaSb.append("\n\n");
+                    }
+                    abisuaSb.append("E-").append(err.getErreklamazioId())
+                            .append(" — ").append(err.getJabeIzena()).append(" ").append(err.getJabeAbizena())
+                            .append(" (").append(err.getJabeTelefonoa()).append("): ")
+                            .append(err.getDeskribapena());
+                }
+            }
+            if (abisuaSb.length() > 0) {
+                UIKudeatzailea.erakutsiAbisua("Antzeko erreklamazio irekiak aurkitu dira!", abisuaSb.toString());
+            }
+        }
     }
 
     /**

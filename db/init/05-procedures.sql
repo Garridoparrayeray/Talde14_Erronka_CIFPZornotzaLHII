@@ -37,11 +37,11 @@ BEGIN
     
     SELECT id_hartzailea INTO v_id_hartzailea 
     FROM ERREKLAMAZIOA 
-    WHERE id_erreklamazioa = p_id_erreklamazioa;
+    WHERE id_erreklamazio = p_id_erreklamazioa;
     
     UPDATE ERREKLAMAZIOA 
     SET errek_egoera = 'ebatzita' 
-    WHERE id_erreklamazioa = p_id_erreklamazioa;
+    WHERE id_erreklamazio = p_id_erreklamazioa;
     
     INSERT INTO EMANALDIA (emate_data, oharrak, id_artikulua, id_hartzailea, id_langile)
     VALUES (CURDATE(), p_oharrak, p_id_artikulua, v_id_hartzailea, p_id_langile);

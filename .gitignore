@@ -39,6 +39,10 @@ logs/
 copia_*.sql
 
 # Ejecutable Windows
+gestion/Galdutakoak/
+*.lnk
+gestion/Galdutakoak/
+*.lnk
 java-app/installer/*
 java-app/installer/artikulu_irudiak
 java-app/installer/Galdutakoak

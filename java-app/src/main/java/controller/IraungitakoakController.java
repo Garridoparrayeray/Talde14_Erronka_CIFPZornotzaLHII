@@ -131,7 +131,7 @@ public class IraungitakoakController implements Initializable {
         colAurkIzena.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getAurkIzena()));
         colAurkTel.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getAurkTel()));
         colAurkEmail.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getAurkEmail()));
-        colEskainita.setCellValueFactory(c -> new SimpleStringProperty(""));
+        colEskainita.setCellValueFactory(c -> new SimpleStringProperty("Iraungita"));
         UIKudeatzailea.objetuarenWrapper(colIzena);
         UIKudeatzailea.objetuarenWrapper(colAurkIzena);
         UIKudeatzailea.objetuarenWrapper(colAurkEmail);

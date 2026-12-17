@@ -36,10 +36,16 @@ public class Kokalekua implements Serializable {
      * @return Kokalekuaren testu osoa
      */
     public String getKokalekuOsoa() {
-        if (bhaDa) {
-            return armairua + " - " + apala + " [BHA]";
+        String oinarria;
+        if (apala != null && !apala.trim().isEmpty()) {
+            oinarria = armairua + " - " + apala;
         } else {
-            return armairua + " - " + apala;
+            oinarria = armairua;
+        }
+        if (bhaDa) {
+            return oinarria + " [BHA]";
+        } else {
+            return oinarria;
         }
     }
 

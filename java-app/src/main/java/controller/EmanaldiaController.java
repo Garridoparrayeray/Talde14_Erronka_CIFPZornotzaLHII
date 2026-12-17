@@ -32,6 +32,7 @@ import utils.AppConfig;
 import utils.LogKudeatzailea;
 import utils.Sesio;
 import utils.UIKudeatzailea;
+import utils.XMLExportazioa;
 
 /**
  * Emanaldien formularioa kudeatzen duen kontroladorea. Pertsona (NAN) zein
@@ -358,14 +359,17 @@ public class EmanaldiaController implements Initializable {
         }
 
         if (ok) {
+            XMLExportazioa.exportatu();
             if (erreklamazioId > 0) {
                 ErreklamazioaDAO.updateEgoera(String.valueOf(erreklamazioId), "ebatzita");
                 UIKudeatzailea.kargatuPanela("/view/Erreklamazioak.fxml");
+                UIKudeatzailea.erakutsiToast("Emanaldia ondo formalizatu da.", true);
             } else if (atzeraFxmlPath != null) { // If coming from Iraungitakoak
                 UIKudeatzailea.kargatuPanela(atzeraFxmlPath);
+                UIKudeatzailea.erakutsiToast("Emanaldia ondo formalizatu da.", true);
             } else {
                 garbitu();
-                erakutsiErrorea("Emanaldia ondo formalizatu da.");
+                UIKudeatzailea.erakutsiToast("Emanaldia ondo formalizatu da.", true);
             }
         } else {
             erakutsiErrorea("Errorea gordetzean. Egiaztatu datuak.");

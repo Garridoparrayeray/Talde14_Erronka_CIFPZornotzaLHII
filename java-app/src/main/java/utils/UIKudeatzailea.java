@@ -97,6 +97,26 @@ public class UIKudeatzailea {
     }
 
     /**
+     * Informazio- edo abisu-overlay bat erakusten du "Ados" botoiarekin,
+     * aplikazioaren leihoa blokeatu gabe.
+     *
+     * @param titulua Abisuaren titulua
+     * @param mezua   Erakutsi beharreko testu osoa
+     */
+    public static void erakutsiAbisua(String titulua, String mezua) {
+        if (unekoEdukiGunea == null) {
+            return;
+        }
+        Label lblMezua = new Label(mezua);
+        lblMezua.setWrapText(true);
+        lblMezua.setStyle("-fx-font-size:13px;-fx-text-fill:#374151;");
+        Button btnAdos = btnPrimario("Ados");
+        StackPane overlay = sortuOinarriaEdukiarekin(titulua, lblMezua, btnAdos);
+        unekoEdukiGunea.getChildren().add(overlay);
+        btnAdos.setOnAction(e -> unekoEdukiGunea.getChildren().remove(overlay));
+    }
+
+    /**
      * Pantailaren gainean agertzen den mezu labur bat erakusten du 3 segundoz,
      * leihorik ireki gabe.
      *

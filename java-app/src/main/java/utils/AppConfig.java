@@ -24,19 +24,53 @@ public class AppConfig {
     }
 
     /**
-     * Konfigurazio-balio bat itzultzen du, ingurune-aldagaia > properties >
-     * balio lehenetsia lehentasun-ordenan.
+     * Ingurune-aldagaietatik, proiektuaren errotik (docker-compose.yml dagoen
+     * karpetatik) edo application.properties fitxategitik karpeta baten bide
+     * absolutua ebazten du.
      *
-     * @param key    Konfigurazio-gakoa
-     * @param defVal Balio lehenetsia gakoa ez badago
-     * @return Aurkitutako balioa
+     * @param envKey       Ingurune-aldagaiaren eta propietatearen gakoa
+     * @param karpetaIzena Karpeta-izen lehenetsia
+     * @return Karpeta horren bide absolutua
      */
-    private static String get(String key, String defVal) {
-        String env = System.getenv(key);
+    private static String ebatziBidea(String envKey, String karpetaIzena) {
+        String env = System.getenv(envKey);
         if (env != null && !env.isEmpty()) {
-            return env;
+            return new File(env).getAbsolutePath();
         }
-        return PROPS.getProperty(key, defVal);
+        File erroa = aurkituProiektuErroa();
+        if (erroa != null) {
+            return new File(erroa, karpetaIzena).getAbsolutePath();
+        }
+        String val = PROPS.getProperty(envKey, karpetaIzena);
+        File f = new File(val);
+        if (!f.isAbsolute()) {
+            f = new File(System.getProperty("user.dir"), val);
+        }
+        return f.getAbsolutePath();
+    }
+
+    private static File aurkituProiektuErroa() {
+        File dir = bilatuCompose(new File(System.getProperty("user.dir")));
+        if (dir != null) {
+            return dir;
+        }
+        try {
+            File jarFile = new File(AppConfig.class.getProtectionDomain().getCodeSource().getLocation().toURI());
+            return bilatuCompose(jarFile.getParentFile());
+        } catch (Exception ignored) {
+            return null;
+        }
+    }
+
+    private static File bilatuCompose(File hasiera) {
+        File dir = hasiera;
+        for (int i = 0; i < 6 && dir != null; i++) {
+            if (new File(dir, "docker-compose.yml").isFile()) {
+                return dir;
+            }
+            dir = dir.getParentFile();
+        }
+        return null;
     }
 
     /**
@@ -45,12 +79,7 @@ public class AppConfig {
      * @return Partekatutako datuak karpetaren bide absolutua
      */
     public static String getExportBidea() {
-        String base = get("EXPORT_BIDEA", "partekatutako_datuak");
-        File f = new File(base);
-        if (!f.isAbsolute()) {
-            f = new File(System.getProperty("user.dir"), base);
-        }
-        return f.getAbsolutePath();
+        return ebatziBidea("EXPORT_BIDEA", "partekatutako_datuak");
     }
 
     /**
@@ -78,12 +107,7 @@ public class AppConfig {
      * @return artikulu_irudiak/ karpetaren bide absolutua
      */
     public static String getArtikuluIrudiakBidea() {
-        String val = get("IRUDIAK_BIDEA", "artikulu_irudiak");
-        File f = new File(val);
-        if (!f.isAbsolute()) {
-            f = new File(System.getProperty("user.dir"), val);
-        }
-        return f.getAbsolutePath();
+        return ebatziBidea("IRUDIAK_BIDEA", "artikulu_irudiak");
     }
 
     /**
