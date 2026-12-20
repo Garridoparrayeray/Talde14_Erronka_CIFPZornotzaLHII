@@ -57,7 +57,7 @@ echo ====================================================
 echo   TODO LISTO!
 echo.
 echo   Siguiente paso:
-echo     - Aplicacion:     Galdutakoak.lnk
+echo     - Aplicacion:     gestion\Galdutakoak\Galdutakoak.exe
 echo     - Web publica:    Web Bermeo.url  (http://localhost:8000)
 echo     - Adminer (BD):   http://localhost:8081
 echo                       Server: db ^| User: admin ^| Pass: admin123 ^| DB: erronka_galduak

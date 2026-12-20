@@ -4,6 +4,10 @@
 > Ekosistema osoa edukiontzietan: datu-basea, JavaFX aplikazioa eta web atari publikoa.  
 > Komando bakar batekin abiarazten da: `git clone [url] && docker compose up -d`
 
+**Lehen aldia?** Irakurri [`Abiarazte-gida.pdf`](Abiarazte-gida.pdf): aurretiko eskakizunak eta urratsak, pantaila-argazkiekin.
+Triptikoa: [`dokumentazioa/Abiarazte-gida/Triptikoa.pdf`](dokumentazioa/Abiarazte-gida/Triptikoa.pdf).
+Banatzeko ZIPa sortzeko: `Sortu-ZIP.bat` (Windows).
+
 ---
 
 ## Aurkibidea

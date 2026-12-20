@@ -47,3 +47,6 @@ java-app/installer/*
 java-app/installer/artikulu_irudiak
 java-app/installer/Galdutakoak
 java-app/installer/partekatutako_datuak
+
+# Banaketa-ZIPa (Sortu-ZIP.bat)
+/Galdutakoak*.zip
