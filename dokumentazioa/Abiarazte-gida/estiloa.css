@@ -1,0 +1,173 @@
+/* Galdutakoak · Abiarazte-gida eta triptikoa
+ * Bermeoko urdina logotik hartua: #00365A */
+
+@font-face { font-family: "Montserrat"; font-weight: 500; src: url("../../frontend/fonts/montserrat-v31-latin-500.woff2") format("woff2"); }
+@font-face { font-family: "Montserrat"; font-weight: 600; src: url("../../frontend/fonts/montserrat-v31-latin-600.woff2") format("woff2"); }
+@font-face { font-family: "Montserrat"; font-weight: 700; src: url("../../frontend/fonts/montserrat-v31-latin-700.woff2") format("woff2"); }
+@font-face { font-family: "Montserrat"; font-weight: 800; src: url("../../frontend/fonts/montserrat-v31-latin-800.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-weight: 300; src: url("../../frontend/fonts/inter-v20-latin-300.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-weight: 400; src: url("../../frontend/fonts/inter-v20-latin-regular.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-weight: 500; src: url("../../frontend/fonts/inter-v20-latin-500.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-weight: 600; src: url("../../frontend/fonts/inter-v20-latin-600.woff2") format("woff2"); }
+
+:root {
+  --bermeo: #00365A;
+  --bermeo-900: #002640;
+  --bermeo-600: #1D5C8A;
+  --bermeo-300: #9DBBD3;
+  --bermeo-100: #E3EDF5;
+  --bermeo-50: #F0F5FA;
+  --ink: #14202B;
+  --muted: #5B6B78;
+  --line: #D6E0E8;
+  --paper: #FFFFFF;
+  --sand: #E9A23B;
+  --sand-100: #FBF0DE;
+  --red: #B3261E;
+  --mono: "JetBrains Mono", "DejaVu Sans Mono", monospace;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { font-family: "Inter", sans-serif; color: var(--ink); font-size: 10pt; line-height: 1.5; background: #8a96a0; }
+img { display: block; max-width: 100%; }
+
+h1, h2, h3, h4 { font-family: "Montserrat", sans-serif; color: var(--bermeo); line-height: 1.15; }
+code, .mono { font-family: var(--mono); font-size: .88em; }
+code { background: var(--bermeo-50); color: var(--bermeo-900); padding: .05em .35em; border-radius: 3px; border: 1px solid var(--bermeo-100); white-space: nowrap; }
+strong { font-weight: 600; }
+
+/* ================= ORRIA (A4) ================= */
+@page { size: A4; margin: 0; }
+.page {
+  width: 210mm; height: 297mm; position: relative; overflow: hidden;
+  background: var(--paper); page-break-after: always; break-after: page;
+  padding: 20mm 18mm 22mm;
+}
+.page:last-child { page-break-after: auto; break-after: auto; }
+@media screen { .page { margin: 10mm auto; box-shadow: 0 4px 24px rgba(0,0,0,.25); } }
+
+/* goiburu txikia eta orri-oina */
+.running { position: absolute; top: 9mm; left: 18mm; right: 18mm; display: flex; justify-content: space-between; align-items: center; font-size: 7.5pt; color: var(--muted); letter-spacing: .04em; }
+.running img { height: 7mm; }
+.folio { position: absolute; bottom: 10mm; left: 18mm; right: 18mm; display: flex; justify-content: space-between; font-size: 7.5pt; color: var(--muted); border-top: 1px solid var(--line); padding-top: 2.5mm; }
+.folio b { color: var(--bermeo); font-weight: 600; }
+
+/* atal-burua */
+.kicker { font-family: "Montserrat"; font-weight: 700; font-size: 8pt; letter-spacing: .16em; text-transform: uppercase; color: var(--bermeo-600); margin-bottom: 2mm; }
+.page h2 { font-size: 22pt; font-weight: 800; margin-bottom: 4mm; letter-spacing: -.01em; }
+.page h3 { font-size: 12pt; font-weight: 700; margin: 6mm 0 2.5mm; }
+.lead { font-size: 11pt; color: #33414D; max-width: 155mm; margin-bottom: 7mm; }
+p + p { margin-top: 2.5mm; }
+
+/* ================= AZALA ================= */
+.cover { background: var(--bermeo); color: #fff; padding: 0; }
+.cover .logo { position: absolute; top: 20mm; left: 20mm; width: 62mm; }
+.cover .waves { position: absolute; left: 0; right: 0; top: 118mm; width: 100%; height: 40mm; opacity: .9; }
+.cover .title { position: absolute; left: 20mm; top: 66mm; right: 20mm; }
+.cover .title .kicker { color: var(--bermeo-300); font-size: 9pt; }
+.cover h1 { color: #fff; font-size: 50pt; font-weight: 800; letter-spacing: -.02em; margin-bottom: 3mm; }
+.cover .sub { font-family: "Montserrat"; font-weight: 600; font-size: 19pt; color: var(--sand); }
+.cover .intro { position: absolute; left: 20mm; top: 160mm; width: 120mm; font-size: 11.5pt; font-weight: 300; color: #DCE8F2; line-height: 1.55; }
+.cover .shot { position: absolute; left: 20mm; right: -30mm; top: 190mm; height: 79mm; border-radius: 3mm 0 0 0; overflow: hidden; box-shadow: 0 6mm 24mm rgba(0,0,0,.45); border: 1px solid rgba(255,255,255,.18); }
+.cover .band { position: absolute; left: 0; right: 0; bottom: 0; height: 28mm; background: var(--bermeo-900); z-index: 2; border-top: .6mm solid var(--sand); }
+.cover .meta { position: absolute; left: 20mm; right: 20mm; bottom: 11.5mm; display: flex; justify-content: space-between; font-size: 8pt; color: var(--bermeo-300); letter-spacing: .05em; z-index: 3; }
+
+/* ================= OSAGAIAK ================= */
+.grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5mm; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; }
+
+.card { border: 1px solid var(--line); border-radius: 3mm; padding: 5mm; background: #fff; }
+.card h4 { font-size: 10.5pt; font-weight: 700; margin-bottom: 1.5mm; }
+.card p { font-size: 9pt; color: #3A4853; }
+.card .tag { display: inline-block; font-family: var(--mono); font-size: 7.5pt; color: var(--bermeo-600); background: var(--bermeo-50); border-radius: 2mm; padding: .5mm 2mm; margin-top: 3mm; }
+.card .icon { width: 9mm; height: 9mm; border-radius: 2mm; background: var(--bermeo-100); display: grid; place-items: center; margin-bottom: 3mm; }
+.card .icon svg { width: 5mm; height: 5mm; stroke: var(--bermeo); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+.route { border-radius: 3mm; padding: 6mm; position: relative; }
+.route.a { background: var(--bermeo); color: #fff; }
+.route.b { background: var(--bermeo-50); border: 1px solid var(--bermeo-100); }
+.route .badge { font-family: "Montserrat"; font-weight: 800; font-size: 8pt; letter-spacing: .12em; text-transform: uppercase; }
+.route.a .badge { color: var(--sand); }
+.route.b .badge { color: var(--bermeo-600); }
+.route h4 { font-family: "Montserrat"; font-size: 14pt; font-weight: 800; margin: 1.5mm 0 3mm; }
+.route.a h4 { color: #fff; }
+.route.b h4 { color: var(--bermeo); }
+.route p { font-size: 9.2pt; }
+.route.a p { color: #DCE8F2; }
+.route .flow { display: flex; align-items: center; flex-wrap: wrap; gap: 1.5mm; margin-top: 4mm; font-family: var(--mono); font-size: 7.8pt; }
+.route .flow span { padding: 1mm 2mm; border-radius: 1.5mm; }
+.route.a .flow span { background: rgba(255,255,255,.12); color: #fff; }
+.route.b .flow span { background: #fff; color: var(--bermeo); border: 1px solid var(--bermeo-100); }
+.route .flow i { font-style: normal; opacity: .6; }
+.route .pill { position: absolute; top: 6mm; right: 6mm; font-size: 7pt; font-weight: 600; background: var(--sand); color: var(--bermeo-900); border-radius: 10mm; padding: .8mm 2.5mm; }
+
+/* taulak */
+table { width: 100%; border-collapse: collapse; font-size: 9pt; }
+th { font-family: "Montserrat"; font-weight: 700; font-size: 7.8pt; letter-spacing: .06em; text-transform: uppercase; color: var(--bermeo); text-align: left; padding: 2.4mm 3mm; border-bottom: 2px solid var(--bermeo); }
+td { padding: 2.4mm 3mm; border-bottom: 1px solid var(--line); vertical-align: top; }
+tr:nth-child(even) td { background: #FAFCFD; }
+td:first-child { font-weight: 600; color: var(--bermeo-900); }
+td .muted, .muted { color: var(--muted); font-size: .92em; }
+
+/* oharrak */
+.note { display: flex; gap: 4mm; border-radius: 2.5mm; padding: 4mm 5mm; font-size: 9pt; margin-top: 5mm; }
+.note .ico { flex: none; width: 6mm; height: 6mm; border-radius: 50%; display: grid; place-items: center; font-family: "Montserrat"; font-weight: 800; font-size: 9pt; }
+.note.info { background: var(--bermeo-50); border-left: 1.2mm solid var(--bermeo-600); }
+.note.info .ico { background: var(--bermeo-600); color: #fff; }
+.note.warn { background: var(--sand-100); border-left: 1.2mm solid var(--sand); }
+.note.warn .ico { background: var(--sand); color: var(--bermeo-900); }
+.note b { color: var(--bermeo-900); }
+
+/* pausoak */
+.steps { counter-reset: step; }
+.step { display: grid; grid-template-columns: 11mm 1fr; gap: 4mm; padding: 4.2mm 0; border-bottom: 1px solid var(--line); break-inside: avoid; }
+.step:last-child { border-bottom: 0; }
+.step .n { width: 11mm; height: 11mm; border-radius: 50%; background: var(--bermeo); color: #fff; display: grid; place-items: center; font-family: "Montserrat"; font-weight: 800; font-size: 13pt; }
+.step h4 { font-family: "Montserrat"; font-size: 11.5pt; font-weight: 700; color: var(--bermeo); margin: 1.6mm 0 1.5mm; }
+.step p { font-size: 9.4pt; color: #33414D; }
+.step .file { font-family: var(--mono); font-size: 8.5pt; font-weight: 600; color: var(--bermeo); background: var(--bermeo-100); padding: .4mm 2mm; border-radius: 1.5mm; white-space: nowrap; }
+
+/* kontsola */
+.console { background: #0C1620; color: #CFE0EE; border-radius: 2.5mm; font-family: var(--mono); font-size: 7.6pt; line-height: 1.45; padding: 0 0 4mm; margin-top: 3mm; overflow: hidden; }
+.console .bar { background: #1B2A38; padding: 1.8mm 3.5mm; font-size: 7pt; color: #8CA3B6; display: flex; gap: 1.4mm; align-items: center; margin-bottom: 3mm; }
+.console .bar i { width: 2.2mm; height: 2.2mm; border-radius: 50%; background: #3B4F61; display: inline-block; }
+.console pre { margin: 0 4mm; white-space: pre; font-family: inherit; }
+.console .ok { color: #7FD6A4; font-weight: 700; }
+.console .hi { color: #FFD08A; }
+
+/* pantaila-argazkiak */
+.shot { border-radius: 2.5mm; overflow: hidden; border: 1px solid var(--line); box-shadow: 0 2mm 6mm rgba(0,38,64,.12); }
+.cap { font-size: 7.8pt; color: var(--muted); margin-top: 2mm; }
+.cap b { color: var(--bermeo); }
+
+/* zuhaitza */
+.tree { font-family: var(--mono); font-size: 8.2pt; line-height: 1.6; background: var(--bermeo-50); border: 1px solid var(--bermeo-100); border-radius: 2.5mm; padding: 4mm 5mm; white-space: pre; color: #33414D; }
+.tree b { color: var(--bermeo); font-weight: 700; }
+.tree em { font-style: normal; color: var(--bermeo-600); font-family: "Inter"; font-size: 7.8pt; }
+.tree .k { color: var(--muted); }
+
+.url { font-family: var(--mono); font-size: 8.4pt; color: var(--bermeo-600); white-space: nowrap; }
+.url.wrap { white-space: normal; word-break: break-all; }
+
+/* ZIParen edukia: bi zutabe */
+.files { display: grid; grid-template-columns: 1fr auto; background: var(--bermeo-50); border: 1px solid var(--bermeo-100); border-radius: 2.5mm; padding: 3.5mm 5mm; font-size: 8.4pt; }
+.files > div { padding: 1.15mm 0; border-bottom: 1px dashed #CFDCE7; }
+.files > div:nth-last-child(-n+2) { border-bottom: 0; }
+.files .f { font-family: var(--mono); color: #33414D; }
+.files .f b { color: var(--bermeo); }
+.files .f .t { color: var(--bermeo-300); }
+.files .d { color: var(--bermeo-600); text-align: right; padding-left: 6mm; font-size: 8pt; }
+.files .k { color: var(--muted); }
+
+/* atzeko azala */
+.back { background: var(--bermeo); color: #DCE8F2; padding: 0; }
+.back .inner { position: absolute; left: 20mm; right: 20mm; top: 50mm; }
+.back .logo { width: 56mm; margin-bottom: 20mm; }
+.back h3 { color: #fff; font-size: 16pt; font-weight: 800; margin-bottom: 6mm; }
+.back dl { display: grid; grid-template-columns: 38mm 1fr; row-gap: 3.5mm; font-size: 10pt; }
+.back dt { color: var(--bermeo-300); font-size: 8pt; letter-spacing: .12em; text-transform: uppercase; font-weight: 600; padding-top: .8mm; }
+.back dd { color: #fff; }
+.back .waves { position: absolute; left: 0; right: 0; bottom: 30mm; width: 100%; height: 40mm; }
+.back .meta { position: absolute; left: 20mm; right: 20mm; bottom: 12mm; font-size: 8pt; color: var(--bermeo-300); display: flex; justify-content: space-between; }
+.toc td { padding: 1.9mm 3mm; }

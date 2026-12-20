@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="eu">
+<head>
+<meta charset="utf-8">
+<title>Galdutakoak · Abiarazte-gida</title>
+<link rel="stylesheet" href="estiloa.css">
+</head>
+<body>
+
+<!-- ============ 1. AZALA ============ -->
+<section class="page cover">
+  <img class="logo" src="img/logo_zuria.png" alt="Bermeoko Udala">
+
+  <div class="title">
+    <div class="kicker">Bermeoko Udala · Galdu eta aurkituak</div>
+    <h1>Galdutakoak</h1>
+    <div class="sub">Abiarazte-gida</div>
+  </div>
+
+  <svg class="waves" viewBox="0 0 210 40" preserveAspectRatio="none" aria-hidden="true">
+    <g fill="none" stroke-linecap="round">
+      <path d="M0 10 C 17.5 4, 35 16, 52.5 10 S 87.5 4, 105 10 S 140 16, 157.5 10 S 192.5 4, 210 10" stroke="#1D5C8A" stroke-width=".6"/>
+      <path d="M0 18 C 17.5 12, 35 24, 52.5 18 S 87.5 12, 105 18 S 140 24, 157.5 18 S 192.5 12, 210 18" stroke="#1D5C8A" stroke-width=".6"/>
+      <path d="M0 26 C 17.5 20, 35 32, 52.5 26 S 87.5 20, 105 26 S 140 32, 157.5 26 S 192.5 20, 210 26" stroke="#E9A23B" stroke-width=".8"/>
+    </g>
+  </svg>
+
+  <p class="intro">Bermeoko Udalaren galdu eta aurkitutako objektuen kudeaketa-sistema. Gida honek prototipoa ordenagailu batean martxan jartzeko urrats guztiak azaltzen ditu, ZIPa deskonprimatzetik saioa hasi arte.</p>
+
+  <div class="shot"><img src="img/app_panela.png" alt="Galdutakoak aplikazioaren panela"></div>
+  <div class="band"></div>
+  <div class="meta"><span>Talde 14 · 1. DAW · CIFP Zornotza LHII</span><span>1.0 bertsioa · 2026ko abendua</span></div>
+</section>
+
+<!-- ============ 2. ZER JASOKO DUZU ============ -->
+<section class="page">
+  <div class="running"><img src="img/logo.png" alt=""><span>GALDUTAKOAK · ABIARAZTE-GIDA</span></div>
+
+  <div class="kicker">01 · Sarrera</div>
+  <h2>Zer jasoko duzu</h2>
+  <p class="lead">Proiektuak hiru zati ditu, eta hirurek datu-base bera erabiltzen dute. Langileek aplikazioan erregistratzen dutena web atarian agertzen da herritarrentzat.</p>
+
+  <div class="grid3">
+    <div class="card">
+      <div class="icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
+      <h4>Langileen aplikazioa</h4>
+      <p>JavaFX-ekin egina. Udaleko langileek objektuak erregistratu, biltegian kokatu, jabeari eman eta erreklamazioak kudeatzen dituzte.</p>
+      <span class="tag">Galdutakoak.exe</span>
+    </div>
+    <div class="card">
+      <div class="icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg></div>
+      <h4>Web ataria</h4>
+      <p>Herritarrentzat. Aurkitutako objektuen katalogoa kontsultatu eta galera-erreklamazio bat bidal daiteke.</p>
+      <span class="tag">localhost:8000</span>
+    </div>
+    <div class="card">
+      <div class="icon"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="8" ry="2.8"/><path d="M4 5.5v13c0 1.5 3.6 2.8 8 2.8s8-1.3 8-2.8v-13M4 12c0 1.5 3.6 2.8 8 2.8s8-1.3 8-2.8"/></svg></div>
+      <h4>Datu-basea</h4>
+      <p>MariaDB 11, Docker edukiontzi batean. Adminer-ekin nabigatzailetik ikus eta edita daiteke.</p>
+      <span class="tag">localhost:8081</span>
+    </div>
+  </div>
+
+  <h3 style="margin-top:8mm">Bi bide martxan jartzeko</h3>
+  <p style="font-size:9.6pt;color:#33414D;margin-bottom:5mm">Bietan Docker-ek abiarazten ditu datu-basea eta weba. Aldea aplikazioa non irekitzen den da.</p>
+
+  <div class="grid2">
+    <div class="route a">
+      <span class="pill">Gomendatua</span>
+      <div class="badge">A bidea · Windows</div>
+      <h4>Docker + .exe natiboa</h4>
+      <p>Aplikazioa Windows programa arrunt bat bezala irekitzen da. Azkarrena da, eta ez du Javarik instalatuta behar.</p>
+      <div class="flow"><span>Iniciar.bat</span><i>→</i><span>Galdutakoak.exe</span><i>→</i><span>Detener.bat</span></div>
+    </div>
+    <div class="route b">
+      <div class="badge">B bidea · Windows edo Linux</div>
+      <h4>Dena Docker-en</h4>
+      <p>Aplikazioa ere edukiontzi batean exekutatzen da eta nabigatzailean ikusten da. Ez du .exe-rik behar, baina lehen abiaraztea motelagoa da.</p>
+      <div class="flow"><span>start-windows.bat</span><i>→</i><span>localhost:6080</span><i>→</i><span>stop-windows.bat</span></div>
+    </div>
+  </div>
+
+  <h3 style="margin-top:8mm">Gida honen edukia</h3>
+  <table class="toc">
+    <tr><td style="width:12mm">01</td><td>Sarrera: zer jasoko duzu</td><td class="muted" style="text-align:right">2</td></tr>
+    <tr><td>02</td><td>Aurretiko eskakizunak eta ZIParen edukia</td><td class="muted" style="text-align:right">3</td></tr>
+    <tr><td>03</td><td>A bidea: Windows + .exe, pausoz pauso</td><td class="muted" style="text-align:right">4</td></tr>
+    <tr><td>04</td><td>B bidea: dena Docker-en (Windows eta Linux)</td><td class="muted" style="text-align:right">7</td></tr>
+    <tr><td>05</td><td>Sarbideak, erabiltzaileak eta pasahitzak</td><td class="muted" style="text-align:right">8</td></tr>
+    <tr><td>06</td><td>.exe-a sortu eta arazoak konpondu</td><td class="muted" style="text-align:right">9</td></tr>
+  </table>
+
+  <div class="folio"><span><b>Galdutakoak</b> · Abiarazte-gida</span><span>2</span></div>
+</section>
+
+<!-- ============ 3. ESKAKIZUNAK ============ -->
+<section class="page">
+  <div class="running"><img src="img/logo.png" alt=""><span>GALDUTAKOAK · ABIARAZTE-GIDA</span></div>
+
+  <div class="kicker">02 · Prestaketa</div>
+  <h2>Aurretiko eskakizunak</h2>
+  <p class="lead">Begiratu taula hau hasi aurretik. Docker Desktop da benetan instalatu behar den programa bakarra.</p>
+
+  <table>
+    <tr><th style="width:30%"></th><th>A bidea · Windows + .exe</th><th>B bidea · Dena Docker-en</th></tr>
+    <tr><td>Sistema eragilea</td><td>Windows 10 edo 11, 64 bit</td><td>Windows 10/11 (64 bit) edo Linux</td></tr>
+    <tr><td>Docker</td><td>Docker Desktop, WSL 2 motorrarekin</td><td>Docker Desktop; Linux-en <code>docker</code> eta <code>docker compose</code></td></tr>
+    <tr><td>RAM memoria</td><td colspan="2">8 GB gomendatzen dira <span class="muted">(Docker Desktop-ek 4 GB eskatzen ditu gutxienez)</span></td></tr>
+    <tr><td>Disko librea</td><td>2 GB inguru <span class="muted">(Docker irudiak)</span></td><td>4 GB inguru <span class="muted">(Javako irudia ere eraikitzen da)</span></td></tr>
+    <tr><td>Internet konexioa</td><td>Lehen abiaraztean bakarrik</td><td>Lehen abiaraztean bakarrik</td></tr>
+    <tr><td>Portu libreak</td><td><code>3306</code> <code>8000</code> <code>8081</code></td><td><code>3306</code> <code>8000</code> <code>8081</code> <code>6080</code></td></tr>
+    <tr><td>Java</td><td>Ez da behar: .exe-ak bere Java dakar</td><td>Ez da behar: edukiontzi barruan dago</td></tr>
+    <tr><td>Nabigatzailea</td><td colspan="2">Edozein berria: Chrome, Firefox edo Edge</td></tr>
+  </table>
+
+  <div class="note warn"><div class="ico">!</div><div><b>Portu okupatuak.</b> XAMPP, MySQL edo beste datu-base bat martxan baduzu, ziurrenik <code>3306</code> portua hartuta dago. Itxi programa hori Galdutakoak abiarazi aurretik.</div></div>
+
+  <h3>Docker Desktop instalatu</h3>
+  <div class="grid2" style="gap:5mm">
+    <p style="font-size:9.4pt;color:#33414D">Deskargatu <span class="url">docker.com/products/docker-desktop</span> helbidetik eta instalatu, <strong>Use WSL 2</strong> aukera markatuta. Instalatzaileak ordenagailua berrabiarazteko eskatzen badu, egin.</p>
+    <p style="font-size:9.4pt;color:#33414D">Ireki Docker Desktop eta itxaron beheko ezkerreko izkinan <strong>Engine running</strong> agertu arte. Hortik aurrera, gidako script guztiek funtzionatuko dute.</p>
+  </div>
+
+  <div class="folio"><span><b>Galdutakoak</b> · Abiarazte-gida</span><span>3</span></div>
+</section>
+
+<!-- ============ 4. ZIParen EDUKIA + A BIDEA (1) ============ -->
+<section class="page">
+  <div class="running"><img src="img/logo.png" alt=""><span>GALDUTAKOAK · ABIARAZTE-GIDA</span></div>
+
+  <div class="kicker">02 · Prestaketa</div>
+  <h2>ZIParen edukia</h2>
+  <p style="font-size:9.6pt;color:#33414D;margin-bottom:4mm">Lodiz markatutakoak dira erabiliko dituzun fitxategiak. Gainerakoak iturburu-kodea eta dokumentazioa dira.</p>
+  <div class="files">
+    <div class="f"><b>Galdutakoak/</b></div><div class="d"></div>
+    <div class="f"><span class="t">├─</span> <b>Abiarazte-gida.pdf</b></div><div class="d">gida hau</div>
+    <div class="f"><span class="t">├─</span> <b>Iniciar.bat</b> · <b>Detener.bat</b></div><div class="d">A bidea · abiarazi eta gelditu</div>
+    <div class="f"><span class="t">├─</span> start-windows.bat · stop-windows.bat</div><div class="d">B bidea · Windows</div>
+    <div class="f"><span class="t">├─</span> start-linux.sh · stop-linux.sh</div><div class="d">B bidea · Linux</div>
+    <div class="f"><span class="t">├─</span> Web Bermeo.url</div><div class="d">web ataria</div>
+    <div class="f"><span class="t">├─</span> gestion/<b>Galdutakoak/Galdutakoak.exe</b></div><div class="d">langileen aplikazioa</div>
+    <div class="f"><span class="t">├─</span> gestion/Base de datos (Adminer).url</div><div class="d">datu-basea nabigatzailean</div>
+    <div class="f"><span class="t">├─</span> web/Catalogo de objetos.url</div><div class="d">objektuen katalogoa</div>
+    <div class="f"><span class="t">├─</span> docker-compose.yml · .env</div><div class="d">Docker konfigurazioa</div>
+    <div class="f k"><span class="t">├─</span> db/ · java-app/ · frontend/</div><div class="d k">iturburu-kodea eta datu-basea</div>
+    <div class="f k"><span class="t">├─</span> partekatutako_datuak/</div><div class="d k">aplikazioak eta webak partekatzen dituzte</div>
+    <div class="f k"><span class="t">└─</span> dokumentazioa/</div><div class="d k">diagramak, txostenak eta triptikoa</div>
+  </div>
+
+  <div class="kicker" style="margin-top:9mm">03 · A bidea · Windows + .exe</div>
+  <h2>Pausoz pauso</h2>
+  <p class="lead" style="margin-bottom:3mm">Lehen aldian Docker-ek 800 MB inguru deskargatzen ditu, eta konexioaren arabera minutu batzuk behar dira. Hurrengoetan segundo gutxitan abiarazten da.</p>
+
+  <div class="steps">
+    <div class="step"><div class="n">1</div><div>
+      <h4>Deskonprimatu ZIPa</h4>
+      <p>Eskuineko botoia ZIPean → <strong>Extraer todo</strong>. Aukeratu bide labur bat, adibidez <span class="file">C:\Galdutakoak</span>. Ez exekutatu ezer ZIP barrutik: Windows-ek aldi baterako karpeta batean irekitzen ditu fitxategiak, eta scriptek ez dituzte besteak aurkitzen.</p>
+    </div></div>
+
+    <div class="step"><div class="n">2</div><div>
+      <h4>Ireki Docker Desktop</h4>
+      <p>Itxaron <strong>Engine running</strong> agertu arte. Docker itxita badago, hurrengo urratsak errore bat emango du eta ez du ezer abiaraziko.</p>
+    </div></div>
+  </div>
+
+  <div class="folio"><span><b>Galdutakoak</b> · Abiarazte-gida</span><span>4</span></div>
+</section>
+
+<!-- ============ 5. A BIDEA (2) ============ -->
+<section class="page">
+  <div class="running"><img src="img/logo.png" alt=""><span>GALDUTAKOAK · ABIARAZTE-GIDA</span></div>
+
+  <div class="kicker">03 · A bidea · jarraipena</div>
+
+  <div class="steps">
+    <div class="step"><div class="n">3</div><div>
+      <h4>Exekutatu <span class="file">Iniciar.bat</span></h4>
+      <p>Klik bikoitza. Scriptak datu-basea, weba eta Adminer abiarazten ditu, eta MariaDB prest egon arte itxaroten du (gehienez 60 segundo). <strong>TODO LISTO!</strong> ikusten duzunean, sakatu edozein tekla leihoa ixteko; zerbitzuek martxan jarraitzen dute.</p>
+      <div class="console"><div class="bar"><i></i><i></i><i></i>&nbsp; Iniciar.bat</div><pre>====================================================
+  BERMEOKO UDALA - INICIAR
+====================================================
+
+[1/3] Comprobando Docker Desktop...
+[2/3] Arrancando base de datos, web y Adminer...
+[3/3] Esperando a que MariaDB este lista...
+
+====================================================
+  <span class="ok">TODO LISTO!</span>
+
+  Siguiente paso:
+    - Aplicacion:     <span class="hi">gestion\Galdutakoak\Galdutakoak.exe</span>
+    - Web publica:    Web Bermeo.url  (http://localhost:8000)
+    - Adminer (BD):   http://localhost:8081
+====================================================</pre></div>
+    </div></div>
+    <div class="step"><div class="n">4</div><div>
+      <h4>Ireki <span class="file">Galdutakoak.exe</span></h4>
+      <p>Karpeta: <span class="file">gestion\Galdutakoak</span>. Lehen aldian Windows SmartScreen-ek abisu urdin bat erakuts dezake, .exe-a sinatu gabe dagoelako: sakatu <strong>Más información</strong> eta gero <strong>Ejecutar de todas formas</strong>.</p>
+      <div class="note warn" style="margin-top:3mm"><div class="ico">!</div><div><b>Ez atera .exe-a bere karpetatik.</b> <code>app</code> eta <code>runtime</code> azpikarpetak behar ditu, eta proiektuaren barruan egon behar du: aplikazioak <code>docker-compose.yml</code> bilatzen du partekatutako fitxategiak non dauden jakiteko.</div></div>
+    </div></div>
+
+  </div>
+
+  <div style="margin-top:4mm"><div class="shot" style="height:74mm"><img src="img/app_inbentarioa.png" alt="Inbentarioa" style="width:100%;height:100%;object-fit:cover;object-position:top"></div><p class="cap"><b>Inbentarioa</b> · hautatutako ilara Bermeoko urdinean</p></div>
+
+  <div class="folio"><span><b>Galdutakoak</b> · Abiarazte-gida</span><span>5</span></div>
+</section>
+
+<!-- ============ 6. A BIDEA (3) ============ -->
+<section class="page">
+  <div class="running"><img src="img/logo.png" alt=""><span>GALDUTAKOAK · ABIARAZTE-GIDA</span></div>
+
+  <div class="kicker">03 · A bidea · jarraipena</div>
+
+  <div class="steps">
+    <div class="step"><div class="n">5</div><div>
+      <h4>Hasi saioa</h4>
+      <p>Erabili <code>admin</code> erabiltzailea eta <code>1234</code> pasahitza. 8. orrialdean dituzu gainerako erabiltzaileak.</p>
+      <div class="shot" style="margin-top:3.5mm"><img src="img/app_login.png" alt="Saio-hasiera"></div>
+    </div></div>
+
+    <div class="step"><div class="n">6</div><div>
+      <h4>Ireki web ataria</h4>
+      <p><span class="file">Web Bermeo.url</span> fitxategiak <span class="url">http://localhost:8000</span> irekitzen du. Katalogoa hutsik ageri bada (<em>Errorea datuak kargatzean</em>), aplikazioak oraindik ez du XMLa sortu: joan <strong>Inbentarioa</strong> atalera eta sakatu <strong>XML Exportatu</strong>. Objektu berri bat erregistratzean ere sortzen da.</p>
+    </div></div>
+
+    <div class="step"><div class="n">7</div><div>
+      <h4>Amaitzean, exekutatu <span class="file">Detener.bat</span></h4>
+      <p>Edukiontziak gelditzen ditu. Datuak gordeta geratzen dira hurrengo aldirako. Docker Desktop ere itxi dezakezu.</p>
+    </div></div>
+  </div>
+
+  <div class="folio"><span><b>Galdutakoak</b> · Abiarazte-gida</span><span>6</span></div>
+</section>
+
+<!-- ============ 6. B BIDEA ============ -->
+<section class="page">
+  <div class="running"><img src="img/logo.png" alt=""><span>GALDUTAKOAK · ABIARAZTE-GIDA</span></div>
+
+  <div class="kicker">04 · B bidea · Dena Docker-en</div>
+  <h2>.exe-rik gabe, Windows edo Linux</h2>
+  <p class="lead">Bide honek Javako aplikazioa ere edukiontzi batean eraikitzen du eta nabigatzailean erakusten du (noVNC). Erabilgarria da .exe-a ez dagoenean edo Linux erabiltzen duzunean.</p>
+
+  <div class="grid2">
+    <div>
+      <h3 style="margin-top:0">Windows</h3>
+      <div class="steps">
+        <div class="step"><div class="n">1</div><div><h4>Docker Desktop martxan</h4><p><strong>Engine running</strong> agertu arte itxaron.</p></div></div>
+        <div class="step"><div class="n">2</div><div><h4>Exekutatu <span class="file">start-windows.bat</span></h4><p>Lehen aldian aplikazioa konpilatzen du; minutu batzuk behar ditu.</p></div></div>
+        <div class="step"><div class="n">3</div><div><h4>Ireki aplikazioa nabigatzailean</h4><p><span class="url wrap">localhost:6080/vnc.html?autoconnect=1&amp;resize=scale</span><br>Itxaron 10-15 segundo pantaila agertu arte.</p></div></div>
+        <div class="step"><div class="n">4</div><div><h4>Gelditu: <span class="file">stop-windows.bat</span></h4><p>Datuak gordeta geratzen dira.</p></div></div>
+      </div>
+    </div>
+    <div>
+      <h3 style="margin-top:0">Linux</h3>
+      <p style="font-size:9.4pt;color:#33414D;margin-bottom:3mm">Ireki terminal bat proiektuaren karpetan:</p>
+      <div class="console"><div class="bar"><i></i><i></i><i></i>&nbsp; terminala</div><pre><span class="k" style="color:#8CA3B6"># lehen aldian bakarrik</span>
+chmod +x start-linux.sh stop-linux.sh
+
+<span style="color:#8CA3B6"># abiarazi</span>
+./start-linux.sh
+
+<span style="color:#8CA3B6"># egoera eta logak</span>
+docker compose ps
+docker compose logs -f java-app
+
+<span style="color:#8CA3B6"># gelditu</span>
+./stop-linux.sh</pre></div>
+      <p style="font-size:9.4pt;color:#33414D;margin-top:4mm">Aplikazioa helbide berean irekitzen da: <span class="url">localhost:6080/vnc.html</span></p>
+    </div>
+  </div>
+
+  <div class="note info" style="margin-top:8mm"><div class="ico">i</div><div><b>Datu-basea hasierako egoerara itzuli.</b> <code>docker compose down -v</code> komandoak edukiontziak eta datu guztiak ezabatzen ditu. Hurrengo abiaraztean <code>db/init</code> karpetako SQL fitxategiekin sortzen da berriro, adibide-datuekin.</div></div>
+
+  <h3 style="margin-top:9mm">Zer abiarazten da</h3>
+  <table>
+    <tr><th>Edukiontzia</th><th>Irudia</th><th>Portua</th><th>A bidea</th><th>B bidea</th></tr>
+    <tr><td>erronka_db</td><td>mariadb:11</td><td>3306</td><td>bai</td><td>bai</td></tr>
+    <tr><td>erronka_web</td><td>nginx:alpine</td><td>8000</td><td>bai</td><td>bai</td></tr>
+    <tr><td>erronka_adminer</td><td>adminer</td><td>8081</td><td>bai</td><td>bai</td></tr>
+    <tr><td>erronka_desktop</td><td>java-app (eraikia)</td><td>6080</td><td class="muted">ez (.exe)</td><td>bai</td></tr>
+  </table>
+
+  <div class="folio"><span><b>Galdutakoak</b> · Abiarazte-gida</span><span>7</span></div>
+</section>
+
+<!-- ============ 7. SARBIDEAK ============ -->
+<section class="page">
+  <div class="running"><img src="img/logo.png" alt=""><span>GALDUTAKOAK · ABIARAZTE-GIDA</span></div>
+
+  <div class="kicker">05 · Sarbideak</div>
+  <h2>Helbideak eta erabiltzaileak</h2>
+  <p class="lead">Proba-kredentzialak dira. Benetako erabilera baterako, aldatu <code>.env</code> fitxategia eta <code>db/init/02-roles.sql</code>.</p>
+
+  <table>
+    <tr><th style="width:24%">Zerbitzua</th><th style="width:40%">Helbidea</th><th>Datuak</th></tr>
+    <tr><td>Web ataria</td><td><span class="url">http://localhost:8000</span></td><td class="muted">Saiorik gabe</td></tr>
+    <tr><td>Objektuen katalogoa</td><td><span class="url">localhost:8000/html/objektu-zerrenda.html</span></td><td class="muted">Saiorik gabe</td></tr>
+    <tr><td>Adminer</td><td><span class="url">http://localhost:8081</span></td><td>Sistema: <code>MySQL</code><br>Zerbitzaria: <code>db</code><br>Erabiltzailea: <code>admin</code><br>Pasahitza: <code>admin123</code><br>Datu-basea: <code>erronka_galduak</code></td></tr>
+    <tr><td>MariaDB zuzenean</td><td><span class="url">localhost:3306</span></td><td><code>admin</code> / <code>admin123</code></td></tr>
+    <tr><td>Aplikazioa (B bidea)</td><td><span class="url">localhost:6080/vnc.html</span></td><td class="muted">Ondoko taulako erabiltzaileak</td></tr>
+  </table>
+
+  <h3>Aplikazioko erabiltzaileak</h3>
+  <table>
+    <tr><th style="width:20%">Erabiltzailea</th><th style="width:15%">Pasahitza</th><th style="width:20%">Izena</th><th>Rola</th></tr>
+    <tr><td><code>admin</code></td><td><code>1234</code></td><td>Miren Agirre</td><td>Administratzailea: langileak, kategoriak, kokalekuak, auditoria eta babes-kopiak</td></tr>
+    <tr><td><code>langile1</code></td><td><code>1234</code></td><td>Jon Zabala</td><td>Langilea: erregistroa, inbentarioa, erreklamazioak eta emanaldiak</td></tr>
+    <tr><td><code>ikusle1</code></td><td><code>1234</code></td><td>Ander Txurru</td><td>Ikuslea: irakurketa soilik</td></tr>
+  </table>
+
+  <div class="grid2" style="margin-top:8mm">
+    <div><div class="shot"><img src="img/app_admin.png" alt="Administrazio panela"></div><p class="cap"><b>Administrazio panela</b> · admin erabiltzailearekin</p></div>
+    <div><div class="shot"><img src="img/web_katalogoa.png" alt="Web katalogoa"></div><p class="cap"><b>Web katalogoa</b> · XMLa esportatu ondoren</p></div>
+  </div>
+
+  <div class="folio"><span><b>Galdutakoak</b> · Abiarazte-gida</span><span>8</span></div>
+</section>
+
+<!-- ============ 8. EXE + ARAZOAK ============ -->
+<section class="page">
+  <div class="running"><img src="img/logo.png" alt=""><span>GALDUTAKOAK · ABIARAZTE-GIDA</span></div>
+
+  <div class="kicker">06 · Laguntza</div>
+  <h2>.exe-a sortu</h2>
+  <p style="font-size:9.6pt;color:#33414D;margin-bottom:3mm">ZIPak <code>gestion\Galdutakoak</code> karpeta ez badakar, Windows makina batean sortu daiteke. <strong>JDK 21 edo berriagoa</strong> (taldeak Eclipse Adoptium JDK 25 erabili du) eta <strong>Maven 3.9</strong> behar dira.</p>
+  <div class="grid3" style="gap:4mm">
+    <div class="card"><h4>1 · Bideak egiaztatu</h4><p>Ireki <span class="mono">java-app\build-windows.bat</span> testu-editore batekin eta zuzendu <span class="mono">JAVA_HOME</span> eta Maven-en bidea zure ordenagailuan daudenetara.</p></div>
+    <div class="card"><h4>2 · Exekutatu</h4><p>Klik bikoitza. Lau urrats egiten ditu: konpilatu, mendekotasunak kopiatu, aurreko bertsioa ezabatu eta jpackage-rekin .exe-a sortu.</p></div>
+    <div class="card"><h4>3 · Emaitza</h4><p><span class="mono">gestion\Galdutakoak\Galdutakoak.exe</span>. Java barne darama; beste ordenagailuetan ez da ezer instalatu behar.</p></div>
+  </div>
+
+  <div class="note info" style="margin-top:4mm"><div class="ico">i</div><div><b>Banatzeko ZIPa.</b> .exe-a sortu ondoren, exekutatu <code>Sortu-ZIP.bat</code> proiektuaren erroan. <code>Galdutakoak.zip</code> sortzen du karpetaren ondoan, .exe-a eta gida hau barne, <code>.git</code> eta konpilazio-fitxategirik gabe.</div></div>
+
+  <h2 style="margin-top:8mm">Arazoak konpontzen</h2>
+  <table>
+    <tr><th style="width:36%">Zer gertatzen da</th><th>Zer egin</th></tr>
+    <tr><td>«Docker Desktop no esta en marcha»</td><td>Ireki Docker Desktop, itxaron <strong>Engine running</strong> arte eta exekutatu scripta berriro.</td></tr>
+    <tr><td>«port is already allocated»</td><td>Beste programa batek portua darabil. Bilatu zein den: <code>netstat -ano | findstr :3306</code>. Itxi, edo aldatu portua <code>docker-compose.yml</code> fitxategian (adibidez <code>"3307:3306"</code>).</td></tr>
+    <tr><td>«erronka_db no esta healthy tras 60s»</td><td>Lehen abiaraztean gerta daiteke, datu-basea sortzen ari delako. Itxaron minutu bat eta exekutatu <span class="mono">Iniciar.bat</span> berriro. Jarraitzen badu: <code>docker compose logs db</code>.</td></tr>
+    <tr><td>Aplikazioa offline moduan irekitzen da</td><td>Ez du datu-basea aurkitu. Egiaztatu <span class="mono">Iniciar.bat</span> amaitu dela eta <span class="mono">erronka_db</span> martxan dagoela Docker Desktop-en. Offline moduan babes-kopia ez dago erabilgarri.</td></tr>
+    <tr><td>Galdutakoak.exe ez da irekitzen</td><td>Egiaztatu <span class="mono">Galdutakoak</span> karpeta osoa dagoela (<span class="mono">app</span> eta <span class="mono">runtime</span> barne) eta proiektuaren <span class="mono">gestion</span> karpetan.</td></tr>
+    <tr><td>Web katalogoa hutsik</td><td>Aplikazioan: Inbentarioa → <strong>XML Exportatu</strong>. Gero freskatu orria.</td></tr>
+    <tr><td>noVNC pantaila beltza (B bidea)</td><td>Itxaron 20 segundo eta freskatu. Jarraitzen badu: <code>docker compose restart java-app</code>.</td></tr>
+  </table>
+
+  <div class="folio"><span><b>Galdutakoak</b> · Abiarazte-gida</span><span>9</span></div>
+</section>
+
+<!-- ============ ATZEKO AZALA ============ -->
+<section class="page back">
+  <div class="inner">
+    <img class="logo" src="img/logo_zuria.png" alt="Bermeoko Udala">
+    <h3>Galdutakoak</h3>
+    <dl>
+      <dt>Egileak</dt><dd>Yeray Garrido Parra<br>Eder Martin</dd>
+      <dt>Taldea</dt><dd>Talde 14 · 1. DAW</dd>
+      <dt>Ikastetxea</dt><dd>CIFP Zornotza LHII</dd>
+      <dt>Bezeroa</dt><dd>Bermeoko Udala</dd>
+      <dt>Teknologia</dt><dd>Java 21 · JavaFX · MariaDB 11 · Nginx · Docker · XML/XSLT</dd>
+      <dt>Iturburu-kodea</dt><dd class="mono" style="font-size:8.6pt">github.com/Garridoparrayeray/<br>Talde14_Erronka_CIFPZornotzaLHII</dd>
+    </dl>
+  </div>
+  <svg class="waves" viewBox="0 0 210 40" preserveAspectRatio="none" aria-hidden="true">
+    <g fill="none" stroke-linecap="round">
+      <path d="M0 14 C 17.5 8, 35 20, 52.5 14 S 87.5 8, 105 14 S 140 20, 157.5 14 S 192.5 8, 210 14" stroke="#1D5C8A" stroke-width=".6"/>
+      <path d="M0 22 C 17.5 16, 35 28, 52.5 22 S 87.5 16, 105 22 S 140 28, 157.5 22 S 192.5 16, 210 22" stroke="#E9A23B" stroke-width=".8"/>
+    </g>
+  </svg>
+  <div class="meta"><span>Hezkuntza-proiektua · 2026</span><span>Abiarazte-gida · 1.0</span></div>
+</section>
+
+</body>
+</html>
