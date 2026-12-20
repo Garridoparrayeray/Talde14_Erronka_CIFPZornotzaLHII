@@ -60,7 +60,7 @@ public class UIKudeatzailea {
 
     private static Button btnPrimario(String testua) {
         Button b = new Button(testua);
-        b.setStyle("-fx-background-color:#3457D5;-fx-text-fill:white;-fx-font-weight:bold;"
+        b.setStyle("-fx-background-color:#00365A;-fx-text-fill:white;-fx-font-weight:bold;"
                 + "-fx-background-radius:6;-fx-padding:9 20;-fx-cursor:hand;");
         return b;
     }
@@ -214,6 +214,8 @@ public class UIKudeatzailea {
 
             {
                 testua.wrappingWidthProperty().bind(col.widthProperty().subtract(10));
+                // Zelularen testu-kolorea jarraitu (hautatutako ilaran zuria)
+                testua.fillProperty().bind(textFillProperty());
                 setGraphic(testua);
             }
 

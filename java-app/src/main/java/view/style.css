@@ -1,5 +1,12 @@
 /* =========================================================================
  * OBJETU GALDUAK - THEME
+ *
+ * Bermeoko urdina (udalaren logotipoko kolorea):
+ *   #00365A  urdin nagusia (botoiak, panelak, fokua)
+ *   #002640  urdin iluna (hover)
+ *   #1D5C8A  urdin ertaina (taulan hautatutako ilara)
+ *   #E3EDF5  urdin argia (menu aktiboa, etiketak)
+ *   #F0F5FA  urdin oso argia (ilararen hover)
  * ========================================================================= */
 
 /* --- 1. OROKORRA --- */
@@ -11,7 +18,7 @@
 
 /* --- 2. DISEINUA ETA ATZEKO PLANOAK --- */
 .bg-primary {
-    -fx-background-color: #3457D5; /* Urdin korporatiboa */
+    -fx-background-color: #00365A; /* Bermeoko urdina (logotik hartua) */
 }
 
 .bg-light {
@@ -55,7 +62,7 @@
 }
 
 .text-primary {
-    -fx-text-fill: #3457D5;
+    -fx-text-fill: #00365A;
 }
 
 .text-dark {
@@ -92,14 +99,14 @@
 }
 
 .form-control:focused {
-    -fx-border-color: #3457D5;
+    -fx-border-color: #00365A;
     -fx-border-width: 2px;
     -fx-padding: 9px 11px;
 }
 
 /* --- 6. BOTOIAK --- */
 .btn-primary {
-    -fx-background-color: #3457D5;
+    -fx-background-color: #00365A;
     -fx-text-fill: #FFFFFF;
     -fx-font-weight: bold;
     -fx-background-radius: 6px;
@@ -107,7 +114,7 @@
     -fx-cursor: hand;
 }
 .btn-primary:hover {
-    -fx-background-color: #2744A0;
+    -fx-background-color: #002640;
 }
 
 .btn-outline {
@@ -136,8 +143,8 @@
 }
 
 .nav-item-active {
-    -fx-background-color: #EDF2FF;
-    -fx-text-fill: #3457D5;
+    -fx-background-color: #E3EDF5;
+    -fx-text-fill: #00365A;
     -fx-font-weight: bold;
     -fx-alignment: CENTER_LEFT;
     -fx-padding: 10px 15px;
@@ -146,8 +153,8 @@
 
 /* --- 7. ETIKETAK ------ */
 .badge-primary {
-    -fx-background-color: #EDF2FF;
-    -fx-text-fill: #3457D5;
+    -fx-background-color: #E3EDF5;
+    -fx-text-fill: #00365A;
     -fx-padding: 4px 10px;
     -fx-background-radius: 12px;
     -fx-font-size: 11px;
@@ -206,15 +213,15 @@
     -fx-cursor: hand;
 }
 .table-view .table-row-cell:hover {
-    -fx-background-color: #EFF6FF;
+    -fx-background-color: #F0F5FA;
 }
 .table-view .table-row-cell:selected,
 .table-view:focused .table-row-cell:selected {
-    -fx-background-color: #3B82F6;
+    -fx-background-color: #1D5C8A;
 }
 .table-view .table-row-cell:selected:hover,
 .table-view:focused .table-row-cell:selected:hover {
-    -fx-background-color: #2563EB;
+    -fx-background-color: #00365A;
 }
 .table-view .table-cell {
     -fx-border-color: transparent;
@@ -241,7 +248,7 @@
 }
 
 .form-select:focused {
-    -fx-border-color: #3457D5;
+    -fx-border-color: #00365A;
 }
 
 /* --- Taulako ekintzetarako botoi txikiak (Ikusi / Editatu) --- */
@@ -274,7 +281,7 @@
     -fx-background-radius: 6px;
 }
 .text-area:focused .content {
-    -fx-border-color: #3457D5;
+    -fx-border-color: #00365A;
     -fx-border-width: 2px;
 }
 
@@ -291,7 +298,7 @@
     -fx-text-fill: #111827;
 }
 .date-picker:focused {
-    -fx-border-color: #3457D5;
+    -fx-border-color: #00365A;
 }
 
 /* --- Upload Zone (Fitxategiak igotzeko eremua) --- */
@@ -337,7 +344,7 @@
 
 /* Hautatutako elementua (Urdin argia) */
 .list-item-active {
-    -fx-background-color: #EEF2FF;
+    -fx-background-color: #E3EDF5;
     -fx-border-color: transparent transparent #E5E7EB transparent;
     -fx-padding: 15px;
     -fx-cursor: default;
@@ -391,12 +398,12 @@
 }
 
 .radio-btn:selected .radio {
-    -fx-border-color: #3457D5;
+    -fx-border-color: #00365A;
     -fx-border-width: 2px;
 }
 
 .radio-btn:selected .dot {
-    -fx-background-color: #3457D5;
+    -fx-background-color: #00365A;
 }
 
 .check-box {
@@ -423,7 +430,7 @@
  * ========================================================================= */
 
 .admin-switch-box {
-    -fx-background-color: #3457D5;
+    -fx-background-color: #00365A;
     -fx-background-radius: 8px;
     -fx-padding: 10px 15px;
     -fx-cursor: hand;
