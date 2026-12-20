@@ -31,7 +31,7 @@
         <VBox spacing="5.0" VBox.vgrow="ALWAYS">
           <children>
             <ImageView fitWidth="160.0" preserveRatio="true" smooth="true">
-              <image><Image url="@/bermeoko_udala_logotipoa.jpeg" /></image>
+              <image><Image url="@/bermeoko_udala_logotipoa_zuria.png" /></image>
             </ImageView>
           </children>
         </VBox>
@@ -44,7 +44,7 @@
           </children>
         </VBox>
 
-        <Label style="-fx-text-fill: #A5B4FC;" text="v1.0 - © 2026" />
+        <Label style="-fx-text-fill: #9DBBD3;" text="v1.0 - © 2026" />
       </children>
       <padding>
         <Insets bottom="50.0" left="40.0" right="40.0" top="50.0" />
