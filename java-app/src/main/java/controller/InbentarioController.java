@@ -25,6 +25,7 @@ import javafx.stage.Modality;
 import javafx.stage.Stage;
 import model.Artikulua;
 import utils.LogKudeatzailea;
+import utils.Sesio;
 import utils.UIKudeatzailea;
 import utils.XMLExportazioa;
 import utils.XMLInportazioa;
@@ -69,6 +70,10 @@ public class InbentarioController implements Initializable {
     private Button btnEzabatu;
     @FXML
     private Button btnIrudia;
+    @FXML
+    private Button btnInportatu;
+    @FXML
+    private Button btnExportatu;
 
     private List<Artikulua> guztiak;
     private boolean betetzean = false;
@@ -93,6 +98,14 @@ public class InbentarioController implements Initializable {
 
         cbEgoera.getItems().addAll("Egoera guztiak", "Biltegian", "Itzulita", "Iraungita");
         cbEgoera.getSelectionModel().selectFirst();
+
+        // Ikusleak irakurri bakarrik egiten du inbentarioan (02-roles.sql: ikusle_rola)
+        if (Sesio.isIkuslea()) {
+            ezkutatu(btnEditatu);
+            ezkutatu(btnEzabatu);
+            ezkutatu(btnInportatu);
+            ezkutatu(btnExportatu);
+        }
 
         // Botoiak aukeraketa-menpean
         desaktibatuBotoiak();
@@ -149,7 +162,7 @@ public class InbentarioController implements Initializable {
     @FXML
     private void editatu() {
         Artikulua sel = taula.getSelectionModel().getSelectedItem();
-        if (sel == null) {
+        if (sel == null || Sesio.isIkuslea()) {
             return;
         }
 
@@ -172,7 +185,7 @@ public class InbentarioController implements Initializable {
     @FXML
     private void ezabatu() {
         Artikulua sel = taula.getSelectionModel().getSelectedItem();
-        if (sel == null) {
+        if (sel == null || Sesio.isIkuslea()) {
             return;
         }
 
@@ -192,6 +205,9 @@ public class InbentarioController implements Initializable {
      */
     @FXML
     private void exportatuXML() {
+        if (Sesio.isIkuslea()) {
+            return;
+        }
         XMLExportazioa.exportatu();
         UIKudeatzailea.erakutsiToast("XML fitxategia eguneratu da.", true);
     }
@@ -202,6 +218,9 @@ public class InbentarioController implements Initializable {
      */
     @FXML
     private void inportatuXML() {
+        if (Sesio.isIkuslea()) {
+            return;
+        }
         FileChooser fc = new FileChooser();
         fc.setTitle("XML fitxategia hautatu");
         fc.getExtensionFilters().add(new FileChooser.ExtensionFilter("XML fitxategiak", "*.xml"));
@@ -215,6 +234,14 @@ public class InbentarioController implements Initializable {
         UIKudeatzailea.erakutsiToast("XML: " + emaitza.eguneratuak + " eguneratu, "
                 + emaitza.saltaturak + " saltatuta.", emaitza.eguneratuak > 0 || emaitza.saltaturak >= 0);
         kargatu();
+    }
+
+    /** Botoia ezkutatzen du eta bere tokia askatzen du. */
+    private static void ezkutatu(Button botoia) {
+        if (botoia != null) {
+            botoia.setVisible(false);
+            botoia.setManaged(false);
+        }
     }
 
     // ─── Bilaketa / kargaketa ────────────────────────────────────────────────

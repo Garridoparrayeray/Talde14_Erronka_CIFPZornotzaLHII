@@ -99,7 +99,7 @@ public class MainController implements Initializable {
         }
 
         // Ikusle rolak baimen mugatuak ditu
-        if (l != null && "Ikuslea".equalsIgnoreCase(l.getRola())) {
+        if (Sesio.isIkuslea()) {
             btnEmanaldia.setVisible(false);
             btnEmanaldia.setManaged(false);
             btnErreklamazioak.setVisible(false);

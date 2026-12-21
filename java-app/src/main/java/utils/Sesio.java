@@ -45,6 +45,16 @@ public class Sesio {
     }
 
     /**
+     * Uneko langilea ikuslea den egiaztatzen du. Ikusleak artikuluak ikusi eta
+     * erregistratu ditzake, baina ez editatu, ezabatu edo XMLa inportatu/esportatu.
+     *
+     * @return Ikuslea bada true
+     */
+    public static boolean isIkuslea() {
+        return langileAktiboa != null && "Ikuslea".equalsIgnoreCase(langileAktiboa.getRola());
+    }
+
+    /**
      * Saioa ixten du eta langile aktiboa garbitzen du.
      */
     public static void itxi() {
