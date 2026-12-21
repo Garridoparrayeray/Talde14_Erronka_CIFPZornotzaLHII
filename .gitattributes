@@ -1,0 +1,5 @@
+# Windows scriptak CRLF-rekin (cmd.exe-k goto/etiketak ondo irakur ditzan)
+*.bat text eol=crlf
+*.cmd text eol=crlf
+# Linux scriptak LF-rekin
+*.sh  text eol=lf
