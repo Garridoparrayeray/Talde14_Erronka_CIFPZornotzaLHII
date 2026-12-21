@@ -242,7 +242,8 @@ public class ArtikuluaDAO {
                 + "ko.id_kokalekua, ko.armairua, ko.apala, ko.bha_da "
                 + "FROM ARTIKULUA a "
                 + "LEFT JOIN KATEGORIA k  ON a.id_kategoria  = k.id_kategoria "
-                + "LEFT JOIN KOKALEKUA ko ON a.id_kokalekua = ko.id_kokalekua";
+                + "LEFT JOIN KOKALEKUA ko ON a.id_kokalekua = ko.id_kokalekua "
+                + "ORDER BY a.id_artikulua";
 
         try (Connection con = DBKonexioa.getKonexioa();
                 PreparedStatement ps = con.prepareStatement(sql);

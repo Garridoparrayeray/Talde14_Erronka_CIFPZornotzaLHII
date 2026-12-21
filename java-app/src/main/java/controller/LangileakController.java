@@ -19,6 +19,7 @@ import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import model.Langilea;
 import utils.LogKudeatzailea;
+import utils.Sesio;
 import utils.UIKudeatzailea;
 
 /**
@@ -144,6 +145,12 @@ public class LangileakController implements Initializable {
 
         if (sel == null) {
             UIKudeatzailea.erakutsiToast("Aukeratu langile bat taulan ezabatzeko.", false);
+            return;
+        }
+
+        // Saioa irekita duen langileak ezin du bere burua ezabatu (saioa langile ezabatu batekin geratuko litzateke)
+        if (Sesio.getLangilea() != null && Sesio.getLangilea().getLangileId() == sel.getLangileId()) {
+            UIKudeatzailea.erakutsiToast("Ezin duzu zeure burua ezabatu.", false);
             return;
         }
 
