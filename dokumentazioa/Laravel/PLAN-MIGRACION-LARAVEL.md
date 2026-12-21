@@ -260,7 +260,7 @@ Un test (`CssPiramidalTest`, sección 7.5) lo comprueba: ningún selector con es
 
 ---
 
-## 7. Normas de código (las de noteplus, adaptadas)
+## 7. Normas de código
 
 Cada norma tiene un test que la vigila. Una norma sin test se va perdiendo.
 
