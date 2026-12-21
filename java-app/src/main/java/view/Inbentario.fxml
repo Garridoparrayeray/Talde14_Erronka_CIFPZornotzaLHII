@@ -31,9 +31,9 @@
                   <Button fx:id="btnEditatu" disable="true" mnemonicParsing="false" onAction="#editatu" styleClass="btn-outline" text="Editatu" minWidth="80" />
                   <Button fx:id="btnEzabatu" disable="true" mnemonicParsing="false" onAction="#ezabatu" style="-fx-background-color: #FEE2E2; -fx-text-fill: #B91C1C; -fx-border-color: #FEE2E2;" styleClass="btn-outline" text="Ezabatu" minWidth="80" />
                   <Region HBox.hgrow="ALWAYS" />
-                  <Button mnemonicParsing="false" onAction="#inportatuXML" style="-fx-padding: 6 14; -fx-font-size: 12px;" styleClass="btn-outline" text="⬆ XML Inportatu" minWidth="130" />
+                  <Button fx:id="btnInportatu" mnemonicParsing="false" onAction="#inportatuXML" style="-fx-padding: 6 14; -fx-font-size: 12px;" styleClass="btn-outline" text="⬆ XML Inportatu" minWidth="130" />
                   <HBox prefWidth="10.0" />
-                  <Button mnemonicParsing="false" onAction="#exportatuXML" style="-fx-padding: 6 14; -fx-font-size: 12px;" styleClass="btn-primary" text="⬇ XML Exportatu" minWidth="130" />
+                  <Button fx:id="btnExportatu" mnemonicParsing="false" onAction="#exportatuXML" style="-fx-padding: 6 14; -fx-font-size: 12px;" styleClass="btn-primary" text="⬇ XML Exportatu" minWidth="130" />
                </children>
             </HBox>
 

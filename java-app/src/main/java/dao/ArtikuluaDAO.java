@@ -139,7 +139,7 @@ public class ArtikuluaDAO {
 
     /**
      * Hurrengo artikulu-kode sekuentziala sortzen du urtearen arabera (G-NNN-AA
-     * formatua).
+     * formatua): urte horretako zenbaki handiena gehi bat.
      *
      * @param sarreraData Sarrera-data (urte-atzizkia ateratzeko)
      * @return Kode berria, edo null errorea bada
@@ -151,7 +151,9 @@ public class ArtikuluaDAO {
             cal.setTime(sarreraData);
             urteStr = String.format("%02d", cal.get(Calendar.YEAR) % 100);
         }
-        String sql = "SELECT COUNT(*) + 1 AS hurrengo FROM ARTIKULUA WHERE id_artikulua LIKE ?";
+        // MAX + 1 eta ez COUNT + 1: artikulu bat ezabatu ondoren COUNT-ek lehendik dagoen kodea errepikatzen zuen
+        String sql = "SELECT COALESCE(MAX(CAST(SUBSTRING(id_artikulua, 3, 3) AS UNSIGNED)), 0) + 1 AS hurrengo "
+                + "FROM ARTIKULUA WHERE id_artikulua LIKE ?";
         try (Connection con = DBKonexioa.getKonexioa(); PreparedStatement ps = con.prepareStatement(sql)) {
             ps.setString(1, "G-%-" + urteStr);
             ResultSet rs = ps.executeQuery();

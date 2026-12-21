@@ -609,13 +609,15 @@ public class BiltegiLokala {
             cal.setTime(sarreraData);
             urteStr = String.format("%02d", cal.get(Calendar.YEAR) % 100);
         }
-        long count = 0;
+        // Urte horretako zenbaki handiena gehi bat (ezabatu ondoren kodeak ez errepikatzeko)
+        int handiena = 0;
         for (Artikulua a : poltsa.artikuluak) {
-            if (a.getArtikuluKodea().endsWith("-" + urteStr)) {
-                count++;
+            String k = a.getArtikuluKodea();
+            if (k != null && k.matches("^G-\\d{3}-" + urteStr + "$")) {
+                handiena = Math.max(handiena, Integer.parseInt(k.substring(2, 5)));
             }
         }
-        return String.format("G-%03d-%s", count + 1, urteStr);
+        return String.format("G-%03d-%s", handiena + 1, urteStr);
     }
 
     // ─── KATEGORIA ────────────────────────────────────────────────────────────
